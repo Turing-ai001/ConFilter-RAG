@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "confilter-rag"
+version = "0.1.0"
+description = "Improving RAG robustness under noisy retrieval"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0",
+    "numpy>=1.24",
+    "pydantic>=2.0",
+    "tiktoken>=0.5",
+]
+
+[project.optional-dependencies]
+eval = ["rouge-score", "nltk"]
+dev = ["pytest>=7.0", "pytest-asyncio", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
